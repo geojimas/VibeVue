@@ -33,7 +33,8 @@ export default defineConfig(({ mode }) => {
             globPatterns: ['**/*.{js,css,html,ico,png,svg}']
           },
           devOptions: {
-            enabled: true
+            enabled: true,
+            suppressWarnings: true,
           },
           includeAssets: ['icon.svg'],
           manifest: {
