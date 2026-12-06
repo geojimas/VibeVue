@@ -1,138 +1,218 @@
 # AGENTS.md
 
-Guide for AI agents and new contributors working in **VibeVue**.
+## Purpose
 
-VibeVue is a Vue 3 starter/template SPA: a small demo app (minimal home page + modal, Pinia counter page, 404) built on Vite, Vue Router, Pinia, vue-i18n, Tailwind CSS v4, DaisyUI 5, Vitest, ESLint, and PWA support. It is deployed to Vercel at https://vibe-vue.vercel.app and is a template, so prefer clean, reusable patterns over one-off hacks. The UI follows the restrained design system described below.
+This repository is an AI-agent and contributor guide for **VibeVue**, a Vue 3 + Vite
+single-page starter template. Use these instructions for implementation, review,
+debugging, testing, documentation, and maintenance work.
 
-## Requirements
+VibeVue uses plain JavaScript, Vue 3 `<script setup>` components, Pinia, Vue Router,
+vue-i18n, Tailwind CSS v4, DaisyUI 5, Vitest, ESLint, PWA support, and Vercel deployment.
+It is a template: favor small, reusable, accessible patterns over task-specific hacks.
 
-- Node.js >= 22, npm >= 9 (see `package.json` `engines`).
-- Plain JavaScript only — there is no TypeScript and no type-check step.
+## Operating Rules
 
-## Commands
+1. Inspect the relevant code and existing tests before editing.
+2. Preserve unrelated work; do not revert, stage, or reset changes you did not make.
+3. Make the smallest complete change that satisfies the request.
+4. Follow existing architecture and naming patterns; do not introduce a framework,
+   state library, styling system, or build tool without a clear requirement.
+5. Keep `AGENTS.md`, README instructions, and implementation comments accurate.
+6. Never commit secrets or `.env` values. Generated directories are not source:
+   `dist/`, `dev-dist/`, `coverage/`, and `node_modules/`.
+7. Report failed verification explicitly. Do not claim success when lint or tests fail.
 
-| Command | What it does |
+## Environment
+
+- Node.js >= 22
+- npm >= 9
+- Plain JavaScript: no TypeScript or type-check step
+- Windows-style paths are used by local tooling; use forward slashes only for
+  Markdown links and web paths
+- Dependencies are installed with npm. Update `package-lock.json` when changing
+  dependencies; do not hand-edit lockfiles
+
+## Essential Commands
+
+| Command | Purpose |
 | --- | --- |
-| `npm install` | Install dependencies (also installs the Husky pre-commit hook). |
-| `npm run dev` | Vite dev server on port 5173 (`strictPort`, opens a browser). |
-| `npm run build` | Production build to `dist/`. |
-| `npm run build:prod` | Production build with `--mode production`. |
-| `npm run preview` | Serve the built app locally. |
-| `npm run lint` | `eslint . --fix` (fixes in place). |
-| `npm run tests` | Run all Vitest specs once. |
-| `npm run tests:coverage` | Vitest with V8 coverage (`coverage/`). |
-| `npm run check` | Full gate: clear Vitest cache, lint with fix, run tests. |
+| `npm install` | Install dependencies and prepare Husky |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run build:prod` | Create a production-mode build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint with fixes |
+| `npm run tests` | Run the complete Vitest suite once |
+| `npm run tests:coverage` | Run tests with V8 coverage |
+| `npm run tests:clearCache` | Clear the Vitest cache |
+| `npm run check` | Clear cache, lint with fixes, and run all tests |
 
-- `npm run check` runs automatically via `.husky/pre-commit` (see `.husky/pre-commit`). A commit fails if lint or tests fail, so run it before committing rather than fighting the hook.
-- There is no end-to-end suite; `e2e/**` is excluded in `vitest.config.js`.
+Run the smallest relevant test or lint command for iterative work. Before finishing,
+run `npm run check` for changed application behavior or shared infrastructure.
+There is no end-to-end suite; `e2e/**` is excluded from Vitest configuration.
 
-## Directory map
+The pre-commit hook runs the full check and may modify files. Commit messages must
+follow Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, or `chore(deps):`.
 
-```
-index.html                 # App shell: SEO/OG/PWA meta tags, analytics <noscript> pixel
-vite.config.js             # Vite plugins: Vue, Tailwind, bundle analyzer, PWA, sitemap
-vitest.config.js           # Merges vite config in "test" mode + jsdom environment
-eslint.config.js           # Flat config, Vue recommended + project style rules
-vercel.json                # SPA rewrite: every path -> /index.html
-skills-lock.json           # Local skills lockfile (gitignored)
-.agents/skills/            # Project-local skill, gitignored (frontend-design)
-public/                    # Static assets, icon.svg, llms.txt
+## Repository Map
+
+```text
+index.html                 App shell and SEO/PWA metadata
+vite.config.js             Vite plugins and production integrations
+vitest.config.js           Vitest/jsdom configuration
+eslint.config.js           Vue and JavaScript lint rules
+vercel.json                SPA rewrite rules
+public/                    Copied static assets
 src/
-  main.js                  # App bootstrap: Pinia, router, i18n, lazy analytics loader
-  App.vue                  # Layout shell: header/footer, loading spinner, <RouterView>
-  assets/                  # base.css (Tailwind, DaisyUI, design tokens, link tones) and inline SVG components
-  components/
-    BaseButton.vue         # DaisyUI button wrapper (label, theme prop, click emit)
-    BaseFade.vue           # <Transition> wrapper with CSS-variable fade timing; respects reduced motion
-    BaseModal.vue          # DaisyUI <dialog> modal demo
-    HeaderSection.vue      # Nav links with link tones + ThemeToggle + SwitchLanguage
-    FooterSection.vue      # Minimal copyright bar in the shared max-w-4xl container
-    LoadingSpinner.vue     # DaisyUI loading ring
-    SwitchLanguage.vue     # Quiet text button, toggles en <-> el, persists to localStorage
-    ThemeToggle.vue        # Monochrome sun/moon icon button bound to useTheme()
-    ToolsList.vue          # Styled tech inventory rendered from home.tools via rt()
-  composables/useTheme.js  # Reads/sets data-theme on <html>, persists theme
-  constants/index.js       # COLOR_VARIANTS, THEMES, LANGUAGES, AVAILABLE_*
-  locales/                 # localesEN.js, localesEL.js (must stay in sync)
-  router/index.js          # Routes, link tones, and loading-state navigation guards
-  store/                   # Pinia stores (counter, loader) and store/types/index.js (store IDs)
-  views/                   # HomeView, SecondPage (/about), PageNotFound
+  main.js                  App bootstrap, Pinia, router, i18n, analytics
+  App.vue                  Shared layout, loading state, and RouterView
+  assets/base.css          Tailwind/DaisyUI setup and design tokens
+  assets/                  Inline SVG and local visual assets
+  components/              Reusable Vue components
+  composables/             Reusable Composition API helpers
+  constants/index.js       Shared names and enumerations
+  locales/                 English and Greek translations
+  router/index.js          Routes and navigation guards
+  store/                   Pinia stores and store IDs
+  views/                   Route-level components
 ```
 
-Specs live next to the code they test (`*.spec.js`).
+Specs are co-located with source files using `*.spec.js`.
 
-## Runtime architecture
+## Runtime Architecture
 
-- **Bootstrap (`src/main.js`)**: creates the app, Pinia, router, and i18n (`legacy: false`). Locale comes from `localStorage.lang` (default `en`); `fallbackLocale` is `el`. Analytics (Simple Analytics) is injected only in the browser, when the host is not localhost and Do Not Track is off — don't add analytics tags to `index.html`.
-- **Layout (`src/App.vue`)**: header/footer render unless the route sets `meta.hideLayout` (the 404 route does). While the loading store is `true`, the spinner replaces `<RouterView>`.
-- **Routing (`src/router/index.js`)**: all routes are lazily imported. `linkExactActiveClass: 'active-route'` styles only the exact active route; general links use `.app-link`. `beforeEach` sets loading `true` and blocks any `meta.requiresAuth` route until real auth logic is added; `afterEach` sets loading `false`.
-- **State**: Pinia. `store/loader.js` is setup-style (`ref` + function, preferred for new stores); `store/counter.js` is options-style. Store IDs are centralized in `store/types/index.js`.
-- **Theming**: `useTheme()` sets `data-theme` on `<html>` and persists to `localStorage.theme`. It is called once in `src/main.js` before mount so the saved theme also applies to hidden-layout routes such as 404, where `ThemeToggle` isn't rendered. DaisyUI themes are declared in `src/assets/base.css` as `light --default, dark`, so theme names must remain exactly `light` / `dark` (`THEMES` constants). The toggle uses monochrome `currentColor` sun/moon SVGs, so no icon colors are hardcoded.
-- **Build**: `vite.config.js` exports a function. `vitest.config.js` invokes it with `mode: 'test'`; set `VITE_SKIP_BUILD_PLUGINS=true` to skip Tailwind, analyzer, PWA, and sitemap during tests. PWA registers with `autoUpdate`; the sitemap hostname and canonical/OG URLs are hardcoded in `vite.config.js`, `index.html` and `public/llms.txt` — update all of them together if the domain changes.
+- `src/main.js` creates the app, Pinia, router, and i18n.
+- `vue-i18n` uses `legacy: false`.
+- The locale comes from `localStorage.lang`; default to `en`, with `el` as fallback.
+- Pinia is installed before the router and i18n are mounted.
+- `src/App.vue` renders header and footer unless `meta.hideLayout` is set.
+- The loading store replaces `RouterView` while loading is active.
+- Routes are lazy-loaded. General navigation links use `.app-link`; exact active
+  routes use `.active-route`.
+- `meta.requiresAuth` is not implemented. It currently blocks navigation and must
+  not be used until real authentication is added.
+- The theme is applied before mount so it also works on layout-free routes.
+- Simple Analytics loads only outside localhost and when Do Not Track is off.
+  Do not add analytics tags directly to `index.html`.
 
-## Design system
+## State Management
 
-The UI is deliberately minimal and defined in `src/assets/base.css`:
+- Store IDs live in `src/store/types/index.js`.
+- Prefer setup-style stores for new state:
+  `defineStore(StoreTypes.NAME, () => { ... })`.
+- Use `storeToRefs()` when components consume reactive state or getters.
+- Call Pinia actions directly; do not destructure methods from reactive references.
+- Keep stores small and domain-oriented.
+- Router guards may use stores after Pinia is installed by `src/main.js`.
 
-- **Color tokens** (`@theme`): `--color-canvas`, `--color-ink`, `--color-muted`, `--color-line`, `--color-brand`. Dark overrides live in `[data-theme='dark']`. Use `--color-brand` (not `--color-accent`) — DaisyUI owns `--color-accent` (turquoise) and its layered value wins in light theme. Reuse these tokens instead of new hex values; the amber/signal and petrol palette from an earlier iteration was rejected.
-- **Type**: Tailwind's default sans (`font-sans`) everywhere. Do not reintroduce display faces, wide letter spacing, or stretched glyphs — they were explicitly rejected.
-- **Link tones** (`@layer components`): `.app-link` for general links (muted, ink on hover) and `.active-route` for the exact active route (accent, semibold, underline). Apply `.app-link` to new RouterLinks.
-- **Layout**: centered `max-w-4xl` content container, generous whitespace, thin dividers. Avoid cards, shadows, badges, filled color blocks, numbered markers, and decorative eyebrows.
-- **Motion**: one short page-load fade via `BaseFade`, disabled under `prefers-reduced-motion`. Avoid per-section entrance animations.
+## Coding Standards
 
-## Coding conventions
+- Use Vue 3 `<script setup>` and the Composition API.
+- Use Plain JavaScript; do not add JSDoc-only typing or a TypeScript toolchain.
+- Use 2-space indentation, LF line endings, single quotes, no semicolons, and
+  `===`/`!==`.
+- Use `const` by default and `let` only when reassignment is required; never use `var`.
+- Add spaces inside object braces and only add trailing commas to multiline values.
+- Import Vue APIs from `vue`, router APIs from `vue-router`, and i18n APIs directly
+  from `vue-i18n`.
+- There is no `@/` alias; use relative imports.
+- Use PascalCase component tags in templates and kebab-case HTML attributes.
+- Declare emits with `defineEmits`; document runtime props with `defineProps`.
+- Use `defineOptions({ name: '...' })` for reusable components.
+- Keep components focused. Move repeated values to `src/constants/index.js`.
+- Use `defineAsyncComponent()` for heavy or below-the-fold children. Routes remain lazy.
 
-Style is enforced by `eslint.config.js` and `.editorconfig`:
+Run ESLint rather than assuming style. The lint task can change staged and unstaged
+files with `--fix`, so review the resulting diff.
 
-- Vue 3 `<script setup>` with Composition API only. `<script setup>` contents are indented with 2 spaces; no semicolons; single quotes; trailing commas only in multiline; spaces inside object braces; `===` only; `const`/`let`, never `var`.
-- Template component tags are PascalCase; HTML attributes are kebab-case; always declare emits explicitly. Multi-word component names are allowed (e.g. `BaseFade`).
-- Use `defineOptions({ name: '...' })` for reusable components, matching the existing ones.
-- Import from `vue` / `vue-router` / `vue-i18n` directly (`vue/prefer-import-from-vue`). There is no `@/` path alias — use relative imports.
-- Use `defineAsyncComponent(() => import(...))` for heavy or below-the-fold children, following `App.vue`, `HeaderSection.vue` and the views. Routes are already lazy.
-- Styling uses Tailwind v4 utilities plus the shared tokens/tones in `src/assets/base.css`. Prefer existing tokens over inline hex values. Keep any hand-written CSS scoped to the SFC (`ToolsList.vue` has one small scoped hover rule). DaisyUI classes remain for the modal, button and loading ring; don't reintroduce its card/badge/hero treatments on the redesigned pages. Reuse `COLOR_VARIANTS` for button themes.
-- Prefer small, focused components; shared values belong in `src/constants/index.js`.
+## Localization
 
-### Localization (required)
+User-visible text and accessibility strings must be localized.
 
-- Never hardcode user-visible text. Use `$t('group.key')` in templates and add the key to **both** `src/locales/localesEN.js` and `src/locales/localesEL.js` with identical structure. This includes `aria-label` text (see `theme.*`, `language.*`).
-- Structured arrays (for example `home.tools`) are read with `$tm(...)` and rendered through `rt()` by a dedicated component (`ToolsList.vue`). The former `home.content` card sections and `PageContent.vue` were removed — don't reintroduce them.
-- Language switching uses `AVAILABLE_LANGUAGES` (`['en', 'el']`) and `LANGUAGES` labels, persisted in `localStorage.lang`.
+- Templates use `$t('group.key')`.
+- Add every key to both `src/locales/localesEN.js` and `src/locales/localesEL.js`.
+- Keep the locale object structure identical.
+- Localize `aria-label`, title, placeholder, status, and empty/error text too.
+- For structured arrays, use `$tm(...)` and `rt()` in a dedicated renderer.
+- Use `AVAILABLE_LANGUAGES` and `LANGUAGES` for supported language choices.
+- Persist language changes as `localStorage.lang`.
 
-### Stores
+Do not reintroduce removed `home.content` card data or `PageContent.vue`.
 
-- Register the store ID in `src/store/types/index.js`, then create the store with `defineStore(StoreTypes.X, ...)`.
-- Prefer setup-style stores for new code. Destructure state/getters through `storeToRefs()` in components; call actions directly.
-- Stores may be used inside router guards; ensure Pinia is installed before the router runs (already handled in `main.js`).
+## Design System
 
-### Tests
+The restrained design system is in `src/assets/base.css`.
 
-- Co-locate `*.spec.js` files; import `describe/test/expect` from `vitest` explicitly.
-- Mount with `@vue/test-utils` and pass dependencies through `global.plugins` (fresh `createPinia()` and `createI18n({ legacy: false, ... })`).
-- Reset shared state in `beforeEach` (`localStorage.clear()`, `setActivePinia(createPinia())`, remove `data-theme`).
-- If a component uses async children, `await vi.dynamicImportSettled()` before asserting.
-- Components that render `RouterLink` need a memory-history `createRouter()` in `global.plugins` and `await router.isReady()` when tested.
-- Keep assertions on rendered text/classes/emits rather than implementation internals.
+- Reuse `--color-canvas`, `--color-ink`, `--color-muted`, `--color-line`, and
+  `--color-brand`.
+- Do not use `--color-accent` for project accents; DaisyUI owns that variable.
+- Theme names are exactly `light` and `dark`.
+- Use Tailwind's default sans font. Do not introduce display fonts, stretched text,
+  or wide letter spacing.
+- Use `.app-link` for general RouterLinks and `.active-route` for exact active routes.
+- Prefer the centered `max-w-4xl` layout, generous whitespace, and thin dividers.
+- Avoid cards, shadows, badges, filled color blocks, and decorative number markers
+  unless an existing component explicitly requires them.
+- Use BaseFade for the short page-load fade and honor `prefers-reduced-motion`.
+- Do not add per-section entrance animations.
+- Keep scoped CSS exceptional and keep DaisyUI usage consistent with existing
+  modal, button, and loading components.
 
-## Common tasks
+## Testing
 
-**Add a page**
-1. Create `src/views/MyPage.vue` using `<script setup>`, the design-system tokens above, and `$t()` keys.
-2. Register it in `src/router/index.js` with a unique `name` and a lazy `component` import; add `meta: { hideLayout: true }` only if it should render without header/footer.
-3. Add translations to both locale files.
-4. Add a spec if the page has logic worth protecting.
+- Import `describe`, `test`, and `expect` explicitly from `vitest`.
+- Mount components with `@vue/test-utils`.
+- Provide fresh Pinia and i18n plugins through `global.plugins`.
+- Use `createI18n({ legacy: false, locale: 'en', fallbackLocale: 'el', messages: ... })`
+  for localized component tests.
+- Clear `localStorage`, reset Pinia, and remove `data-theme` in `beforeEach`.
+- Components with async children require `await vi.dynamicImportSettled()`.
+- RouterLink tests require memory-history router setup and `await router.isReady()`.
+- Assert behavior, rendered text/classes, and emitted events rather than internals.
+- Add focused tests only for behavior introduced or corrected by the change.
 
-**Add a UI component**
-Create it in `src/components/`, use `defineOptions({ name: '...' })`, document props via runtime object `defineProps`, and add a `*.spec.js`. Follow `ToolsList.vue` for a styled list that renders translated messages.
+## Common Tasks
 
-**Add a store**
-Add the ID to `store/types.js`, implement a setup-style store, write `store/myThing.spec.js` covering initial state and actions.
+### Add a Page
 
-## Gotchas
+1. Create a focused `<script setup>` view in `src/views/`.
+2. Register a unique route name and lazy component in `src/router/index.js`.
+3. Set `meta.hideLayout: true` only for a layout-free page.
+4. Add English and Greek keys with the same structure.
+5. Add a co-located spec for meaningful page behavior.
 
-- The pre-commit hook runs the full test suite and ESLint with `--fix`; it may modify staged files.
-- `meta.requiresAuth` routes currently return `false` from the guard and never navigate — implement auth before using that flag.
-- `npm run build` starts the bundle analyzer on port 8888 when it finishes. A concurrent build fails with `EADDRINUSE`; stop the stale build process before rebuilding.
-- Skills are local-only: `.agents/skills/frontend-design` and `skills-lock.json` are gitignored. Install with `npx skills add <source> --skill <name> -a opencode -y` from the project root. Never use `-g` — nothing should be installed in your user profile.
-- `dev-dist/`, `dist/` and `coverage/` are generated and gitignored; never edit them by hand.
-- `public/` assets are copied verbatim; import app assets (SVGs used as components) from `src/assets/` instead.
-- Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `chore(deps):`), matching the existing history.
+### Add a Component
+
+1. Create the component in `src/components/`.
+2. Define component name, runtime props, and explicit emits where needed.
+3. Reuse design tokens and shared constants.
+4. Add a co-located `*.spec.js`.
+5. Localize every user-visible or accessible string.
+
+### Add a Store
+
+1. Register the store ID in `src/store/types/index.js`.
+2. Implement a setup-style store.
+3. Co-locate a spec covering initial state and actions.
+4. Use `storeToRefs()` in consuming components.
+
+## Build and Deployment
+
+- Vite configuration exports a function and Vitest invokes it in test mode.
+- Set `VITE_SKIP_BUILD_PLUGINS=true` to skip optional build plugins during tests.
+- PWA registration uses `autoUpdate`.
+- The sitemap host and canonical/OG URLs are tied to the production domain.
+  If the domain changes, update `vite.config.js`, `index.html`, and
+  `public/llms.txt` together.
+- `npm run build` can start a bundle-analyzer process on port 8888. Stop an existing
+  stale analyzer process before rebuilding if the port is occupied.
+- `vercel.json` rewrites SPA paths to `index.html`.
+
+## Project-Local Skills
+
+Keep skills project-local under `.agents/skills/` and commit them with `skills-lock.json`.
+Never install skills into the user profile.
+
+```bash
+npx skills add <source> --skill <name> -a opencode -y
+```
