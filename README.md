@@ -17,6 +17,7 @@ This template is a solid foundation to build Vue 3 apps quickly using Vite. It i
 * **Bundle Analyzer** for inspecting and optimizing bundle size.
 * **SEO** automatically generating a sitemap.xml, helping search engines crawl site routes efficiently.
 * A restrained, **minimal design system** with shared color tokens, quiet link tones, responsive layout and reduced-motion support.
+* **AI-agent ready**: shared instructions in `AGENTS.md` and preinstalled skills for OpenCode and Claude Code (see [AI Agents](#ai-agents)).
 
 ---
 
@@ -60,7 +61,16 @@ npx npm-check-updates --interactive
 
 ---
 
-Development conventions, design guidance, and project skills are documented in [AGENTS.md](./AGENTS.md).
+## AI Agents
+
+This repo is ready for AI coding harnesses out of the box. Development conventions and design guidance are documented in [AGENTS.md](./AGENTS.md).
+
+* [`AGENTS.md`](./AGENTS.md) - instructions shared by agents and contributors.
+* `CLAUDE.md` - points Claude Code at `AGENTS.md`.
+* `.agents/skills/` - project-local skills for OpenCode, tracked in `skills-lock.json`.
+* `.claude/skills/` - the same skills exposed to Claude Code.
+
+Some skills are preinstalled (code review, bug diagnosis, frontend design, writing for agents).
 
 ---
 
