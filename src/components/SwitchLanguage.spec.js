@@ -42,7 +42,7 @@ describe('SwitchLanguage', () => {
     await wrapper.find('button').trigger('click')
 
     expect(i18n.global.locale.value).toBe('el')
-    expect(localStorage.getItem('lang')).toBe('el')
+    expect(localStorage.getItem('language')).toBe('el')
     expect(wrapper.text()).toBe('EN')
   })
 

@@ -6,9 +6,8 @@ This repository is an AI-agent and contributor guide for **VibeVue**, a Vue 3 + 
 single-page starter template. Use these instructions for implementation, review,
 debugging, testing, documentation, and maintenance work.
 
-VibeVue uses plain JavaScript, Vue 3 `<script setup>` components, Pinia, Vue Router,
-vue-i18n, Tailwind CSS v4, DaisyUI 5, Vitest, ESLint, PWA support, and Vercel deployment.
 It is a template: favor small, reusable, accessible patterns over task-specific hacks.
+The stack lives in `package.json`/`vite.config.js` — read those when a task touches it.
 
 ## Operating Rules
 
@@ -22,78 +21,44 @@ It is a template: favor small, reusable, accessible patterns over task-specific 
    `dist/`, `dev-dist/`, `coverage/`, and `node_modules/`.
 7. Report failed verification explicitly. Do not claim success when lint or tests fail.
 
-## Environment
+## Environment & Commands
 
-- Node.js >= 22
-- npm >= 9
-- Plain JavaScript: no TypeScript or type-check step
-- Windows-style paths are used by local tooling; use forward slashes only for
-  Markdown links and web paths
-- Dependencies are installed with npm. Update `package-lock.json` when changing
-  dependencies; do not hand-edit lockfiles
-
-## Essential Commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm install` | Install dependencies and prepare Husky |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run build:prod` | Create a production-mode build |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint with fixes |
-| `npm run tests` | Run the complete Vitest suite once |
-| `npm run tests:coverage` | Run tests with V8 coverage |
-| `npm run tests:clearCache` | Clear the Vitest cache |
-| `npm run check` | Clear cache, lint with fixes, and run all tests |
-
-Run the smallest relevant test or lint command for iterative work. Before finishing,
-run `npm run check` for changed application behavior or shared infrastructure.
-There is no end-to-end suite; `e2e/**` is excluded from Vitest configuration.
-
-The pre-commit hook runs the full check and may modify files. Commit messages must
-follow Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, or `chore(deps):`.
+- Versions and scripts live in `package.json` (`engines`, `scripts`) — load it before
+  install/run/test/build work. Non-obvious entries: `lint` runs ESLint `--fix`
+  (rewrites files — review the diff), `check` = clear cache + lint + tests.
+- Run the smallest relevant command while iterating; run `npm run check` before
+  finishing changed behavior or shared infrastructure.
+- No end-to-end suite: `e2e/**` is excluded in `vitest.config.js`.
+- Windows-style paths in local tooling; forward slashes only in Markdown links and
+  web paths.
+- Dependencies via npm only: regenerate `package-lock.json` with `npm install`,
+  never hand-edit it.
+- Pre-commit runs the full check and may modify files. Commits follow Conventional
+  Commits: `feat:`, `fix:`, `refactor:`, `test:`, `chore(deps):`.
 
 ## Repository Map
 
-```text
-index.html                 App shell and SEO/PWA metadata
-vite.config.js             Vite plugins and production integrations
-vitest.config.js           Vitest/jsdom configuration
-eslint.config.js           Vue and JavaScript lint rules
-vercel.json                SPA rewrite rules
-public/                    Copied static assets
-src/
-  main.js                  App bootstrap, Pinia, router, i18n, analytics
-  App.vue                  Shared layout, loading state, and RouterView
-  assets/base.css          Tailwind/DaisyUI setup and design tokens
-  assets/                  Inline SVG and local visual assets
-  components/              Reusable Vue components
-  composables/             Reusable Composition API helpers
-  constants/index.js       Shared names and enumerations
-  locales/                 English and Greek translations
-  router/index.js          Routes and navigation guards
-  store/                   Pinia stores and store IDs
-  views/                   Route-level components
-```
-
-Specs are co-located with source files using `*.spec.js`.
+Standard Vite layout: configs and `index.html` at the root; `src/` holds
+`components/`, `views/`, `composables/`, `locales/`, `router/`, `store/`,
+`constants/`, and `assets/`. List the directory when navigating — the placements
+an agent cannot guess are stated where they bite: store IDs in
+`src/store/types/index.js` (State Management), design tokens in
+`src/assets/base.css` (Design System). Specs are co-located beside source as
+`*.spec.js`.
 
 ## Runtime Architecture
 
-- `src/main.js` creates the app, Pinia, router, and i18n.
-- `vue-i18n` uses `legacy: false`.
-- The locale comes from `localStorage.lang`; default to `en`, with `el` as fallback.
-- Pinia is installed before the router and i18n are mounted.
-- `src/App.vue` renders header and footer unless `meta.hideLayout` is set.
-- The loading store replaces `RouterView` while loading is active.
-- Routes are lazy-loaded. General navigation links use `.app-link`; exact active
-  routes use `.active-route`.
-- `meta.requiresAuth` is not implemented. It currently blocks navigation and must
-  not be used until real authentication is added.
-- The theme is applied before mount so it also works on layout-free routes.
-- Simple Analytics loads only outside localhost and when Do Not Track is off.
-  Do not add analytics tags directly to `index.html`.
+- Bootstrap order lives in `src/main.js` (app → Pinia → router/i18n) and
+  `legacy: false` for vue-i18n — read it before touching startup.
+- Locale: `localStorage.language`, defaulting to `en` with `el` fallback. The
+  `|| 'en'` default is load-bearing (a first visit otherwise yields a
+  browser-derived locale that breaks the language toggle).
+- `src/App.vue` renders header/footer unless `meta.hideLayout` is set; the loading
+  store replaces `RouterView` while active.
+- Leave `meta.requiresAuth` unset: it is unimplemented and blocks navigation
+  outright until real authentication exists.
+- Theme applies before mount so layout-free routes keep it; analytics lives in
+  `src/main.js` (localhost/Do-Not-Track guarded) — keep tags out of `index.html`.
 
 ## State Management
 
@@ -107,23 +72,18 @@ Specs are co-located with source files using `*.spec.js`.
 
 ## Coding Standards
 
-- Use Vue 3 `<script setup>` and the Composition API.
-- Use Plain JavaScript; do not add JSDoc-only typing or a TypeScript toolchain.
-- Use 2-space indentation, LF line endings, single quotes, no semicolons, and
-  `===`/`!==`.
-- Use `const` by default and `let` only when reassignment is required; never use `var`.
-- Add spaces inside object braces and only add trailing commas to multiline values.
-- Import Vue APIs from `vue`, router APIs from `vue-router`, and i18n APIs directly
-  from `vue-i18n`.
-- There is no `@/` alias; use relative imports.
-- Use PascalCase component tags in templates and kebab-case HTML attributes.
-- Declare emits with `defineEmits`; document runtime props with `defineProps`.
-- Use `defineOptions({ name: '...' })` for reusable components.
-- Keep components focused. Move repeated values to `src/constants/index.js`.
-- Use `defineAsyncComponent()` for heavy or below-the-fold children. Routes remain lazy.
+Style's source of truth is `eslint.config.js` (quotes, semicolons, spacing,
+casing, props/emits declarations) — run ESLint rather than restating it here.
+The conventions ESLint cannot enforce:
 
-Run ESLint rather than assuming style. The lint task can change staged and unstaged
-files with `--fix`, so review the resulting diff.
+- Vue 3 `<script setup>` + Composition API, plain JavaScript throughout: no
+  TypeScript toolchain, no JSDoc-only typing.
+- 2-space indentation, LF endings; `const` by default, `let` only on reassignment.
+- Relative imports only: there is no `@/` alias.
+- Name reusable components via `defineOptions({ name: '...' })`.
+- Keep components focused; repeated values/constants go to
+  `src/constants/index.js`.
+- `defineAsyncComponent()` for heavy or below-the-fold children; routes stay lazy.
 
 ## Localization
 
@@ -135,9 +95,7 @@ User-visible text and accessibility strings must be localized.
 - Localize `aria-label`, title, placeholder, status, and empty/error text too.
 - For structured arrays, use `$tm(...)` and `rt()` in a dedicated renderer.
 - Use `AVAILABLE_LANGUAGES` and `LANGUAGES` for supported language choices.
-- Persist language changes as `localStorage.lang`.
-
-Do not reintroduce removed `home.content` card data or `PageContent.vue`.
+- Home content is locale/view-driven; keep it out of card-data/`PageContent.vue` shapes.
 
 ## Design System
 
@@ -173,6 +131,9 @@ The restrained design system is in `src/assets/base.css`.
 
 ## Common Tasks
 
+Done means: the piece works end-to-end (route or UI), both locales carry every
+string it renders, and its co-located spec passes under `npm run tests`.
+
 ### Add a Page
 
 1. Create a focused `<script setup>` view in `src/views/`.
@@ -198,20 +159,18 @@ The restrained design system is in `src/assets/base.css`.
 
 ## Build and Deployment
 
-- Vite configuration exports a function and Vitest invokes it in test mode.
-- Set `VITE_SKIP_BUILD_PLUGINS=true` to skip optional build plugins during tests.
-- PWA registration uses `autoUpdate`.
-- The sitemap host and canonical/OG URLs are tied to the production domain.
-  If the domain changes, update `vite.config.js`, `index.html`, and
-  `public/llms.txt` together.
-- `npm run build` can start a bundle-analyzer process on port 8888. Stop an existing
-  stale analyzer process before rebuilding if the port is occupied.
-- `vercel.json` rewrites SPA paths to `index.html`.
+- Vitest invokes `vite.config.js` in test mode, so build-only plugins (Tailwind,
+  analyzer, PWA, sitemap) skip automatically there — keep them skipped (sitemap
+  writes to `dist/` on close and crashes the test run without one).
+- Domain-coupled files travel together: sitemap host, canonical/OG URLs live in
+  `vite.config.js`, `index.html`, and `public/llms.txt` — change all three or none.
+- `npm run build` can leave a bundle-analyzer process on port 8888; stop a stale
+  one before rebuilding when the port is occupied.
 
 ## Project-Local Skills
 
-Keep skills project-local under `.agents/skills/` and commit them with `skills-lock.json`.
-Never install skills into the user profile.
+When installing or adding a skill: keep it project-local under `.agents/skills/`
+and commit it with `skills-lock.json` — the user profile is never the target.
 
 ```bash
 npx skills add <source> --skill <name> -a opencode -y

@@ -12,13 +12,14 @@ import './assets/base.css'
 
 const app = createApp(App)
 const pinia = createPinia()
+const savedLanguage = localStorage.getItem('language')
 
 // Apply the saved theme before mount so routes without the header (e.g. 404) keep it too.
 useTheme()
 
 const i18n = createI18n({
   legacy: false,
-  locale: localStorage.getItem('lang') || 'en',
+  locale: savedLanguage || 'en',
   fallbackLocale: 'el',
   messages: {
     en: localesEN,

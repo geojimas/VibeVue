@@ -6,7 +6,7 @@ export default [
   // js.configs.recommended,
   ...pluginVue.configs['flat/recommended'],
   {
-    ignores: ['dist/**', 'dev-dist/**', 'node_modules/**'],
+    ignores: ['dist/**', 'dev-dist/**', 'coverage/**', 'node_modules/**'],
   },
   {
     rules: {

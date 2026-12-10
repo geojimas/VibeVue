@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { analyzer } from 'vite-bundle-analyzer'
 
@@ -8,9 +8,11 @@ import Sitemap from 'vite-plugin-sitemap'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
   const isVitest = mode === 'test'
-  const shouldSkipBuildPlugins = isVitest && env.VITE_SKIP_BUILD_PLUGINS === 'true'
+  // Build-only plugins (analyzer, PWA, sitemap) must not run under Vitest:
+  // e.g. vite-plugin-sitemap writes to `dist/` on closeBundle and crashes
+  // when no production build has produced that directory.
+  const shouldSkipBuildPlugins = isVitest
 
   return {
     base: '/',

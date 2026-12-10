@@ -22,7 +22,7 @@ import { AVAILABLE_LANGUAGES, LANGUAGES } from '../constants/index.js'
 
   const toggleLanguage = () => {
     locale.value = nextLanguage.value
-    localStorage.setItem('lang', locale.value)
+    localStorage.setItem('language', locale.value)
   }
 
   const nextLanguageLabel = computed(() => LANGUAGES[nextLanguage.value.toUpperCase()])
