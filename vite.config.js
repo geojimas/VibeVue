@@ -1,14 +1,14 @@
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { analyzer } from 'vite-bundle-analyzer'
-
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import Sitemap from 'vite-plugin-sitemap'
+import { VITE_MODES } from './src/constants/index.js'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const isVitest = mode === 'test'
+  const isVitest = mode === VITE_MODES.TEST
   // Build-only plugins (analyzer, PWA, sitemap) must not run under Vitest:
   // e.g. vite-plugin-sitemap writes to `dist/` on closeBundle and crashes
   // when no production build has produced that directory.

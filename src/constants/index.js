@@ -21,3 +21,10 @@ export const LANGUAGES = {
 
 export const AVAILABLE_LANGUAGES = ['en', 'el']
 export const AVAILABLE_COLORS = ['none', 'primary', 'secondary', 'accent', 'info', 'success', 'warning', 'error']
+
+export const VITE_MODES = {
+  DEVELOPMENT: 'development',
+  PRODUCTION: 'production',
+  TEST: 'test',
+  STAGING: 'staging'
+}
