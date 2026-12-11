@@ -169,6 +169,17 @@ string it renders, and its co-located spec passes under `npm run tests`.
 
 ## Project-Local Skills
 
+Project skills live in `.agents/skills/` — that is the single source of truth
+for every agent. Never copy them to `.claude/skills/`. Claude Code is
+redirected to `.agents/skills/` by `.claude/rules/skills.md` (repo rules are
+loaded every session), so there is no junction or duplicate tree under
+`.claude/`.
+
+Before starting a task, scan `.agents/skills/*/SKILL.md` (name and description).
+If a skill matches the task, read its full `SKILL.md` before acting and follow
+it, including any supporting files it references relative to its own directory.
+If none matches, proceed without a skill.
+
 When installing or adding a skill: keep it project-local under `.agents/skills/`
 and commit it with `skills-lock.json` — the user profile is never the target.
 

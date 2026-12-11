@@ -15,6 +15,10 @@ coverage/
 *.local
 .env
 
+# Skills live in .agents/skills/ (see AGENTS.md + .claude/rules/skills.md);
+# never commit a copy of the skills under .claude/
+.claude/skills/
+
 # Editor directories and files
 .vscode
 .opencode

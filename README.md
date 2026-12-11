@@ -67,8 +67,7 @@ This repo is ready for AI coding harnesses out of the box. Development conventio
 
 * [`AGENTS.md`](./AGENTS.md) - instructions shared by agents and contributors.
 * `CLAUDE.md` - points Claude Code at `AGENTS.md`.
-* `.agents/skills/` - project-local skills for OpenCode, tracked in `skills-lock.json`.
-* `.claude/skills/` - the same skills exposed to Claude Code.
+* `.agents/skills/` - project-local skills (single source of truth, tracked in `skills-lock.json`). OpenCode uses them directly; Claude Code is redirected to them by `.claude/rules/skills.md`, so there is no duplicate copy under `.claude/`.
 
 Some skills are preinstalled (code review, bug diagnosis, frontend design, writing for agents).
 
