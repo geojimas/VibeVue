@@ -26,14 +26,14 @@
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.47",
     "vue-i18n": "^11.4.29",
-    "vue-router": "^5.7.0"
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "baseline-browser-mapping": "^2.11.44",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
