@@ -25,6 +25,7 @@ the stack or build setup.
 - Run `npm run check` before finishing shared infrastructure or changed behavior.
 - Dependencies are managed with npm; update `package-lock.json` with `npm install`.
 - Commits use Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `chore(deps):`.
+- Do not add `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` to commits.
 - `e2e/**` is excluded from Vitest.
 - Use Windows paths in local tooling. Markdown links use forward slashes.
 
