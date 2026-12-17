@@ -148,7 +148,7 @@ fully and follow its supporting files.
 
 The available project skills are:
 
-- `caveman-review`
+- `code-review`
 - `diagnosing-bugs`
 - `frontend-design`
 - `web-design-guidelines`

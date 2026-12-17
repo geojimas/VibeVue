@@ -1,10 +1,10 @@
 {
   "skills": {
-    "caveman-review": {
-      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
-      "computedHash": "c55908f8ee0dca0e59690e939dfd4a877bd9361897ae5fced096274a77509154",
-      "skillPath": "skills/caveman-review/SKILL.md",
-      "source": "JuliusBrussee/caveman",
+    "code-review": {
+      "commit": "8c4d3998a134409430a7596fff7167de6260ed16",
+      "computedHash": "014b298998ad3256206d38c2c4b78a52769476c4d061be8dd164a9522df298ee",
+      "skillPath": "engineering/skills/code-review/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
       "sourceType": "github"
     },
     "diagnosing-bugs": {
