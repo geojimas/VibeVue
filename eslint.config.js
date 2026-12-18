@@ -33,21 +33,19 @@ export default [
       'vue/no-template-shadow': 'error', // Prevent shadowed variables in template
 
       // General JavaScript style rules
-      'semi': ['error', 'never'], // Require semicolons
+      'semi': ['error', 'never'], // Disallow semicolons
       'quotes': ['error', 'single', { avoidEscape: true }], // Enforce single quotes
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }], // Warn unused vars but allow unused function args starting with _
       'no-console': 'warn', // Warn about console.log (disable in production builds)
       'no-debugger': 'error', // Disallow debugger statements
       'eqeqeq': ['error', 'always'], // Enforce === and !==
-      'space-infix-ops': ['error', { int32Hint: false }], // spaces specifically around the = in variable declarations
+      'space-infix-ops': ['error', { int32Hint: false }], // Require spaces around operators
       'operator-linebreak': ['error', 'after'],
-      'no-var': 'error', // Disallow var, enforce let/const
+      'no-var': 'error', // Disallow var
       'no-multi-spaces': ['error', { ignoreEOLComments: false }], // Enforce consistent spacing inside variable declarations
       'arrow-spacing': ['error', { before: true, after: true }], // Enforce consistent spacing around arrow functions
-      'space-infix-ops': ['error', { int32Hint: false }], // Enforce spacing around operators (=, +, -, etc.)
       'comma-spacing': ['error', { before: false, after: true }], // Enforce spacing after commas
       'prefer-const': 'error', // Use const where possible
-      'arrow-spacing': ['error', { before: true, after: true }], // Consistent spacing around =>
       'object-curly-spacing': ['error', 'always'], // Require spacing inside curly braces
       'comma-dangle': ['error', 'only-multiline'], // Allow trailing commas in multiline objects/arrays
     },
