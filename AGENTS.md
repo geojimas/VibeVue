@@ -18,26 +18,19 @@ the stack or build setup.
 
 ## Environment and Commands
 
-- Use the scripts in `package.json`; read it before install, lint, test, or build work.
-- `lint` runs ESLint with `--fix`, so review its changes.
-- `check` runs cache cleanup, lint, and tests.
+- Scripts live in `package.json`. `lint` rewrites files with `--fix`; `check:ci`
+  is the non-mutating lint + test gate (the pre-commit hook and CI run it).
 - Run the smallest relevant test while iterating.
-- Run `npm run check` before finishing shared infrastructure or changed behavior.
+- Run `npm run check:ci` before finishing shared infrastructure or changed behavior.
 - Dependencies are managed with npm; update `package-lock.json` with `npm install`.
-- Commits use Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `chore(deps):`.
-- Do not add `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` to commits.
-- `e2e/**` is excluded from Vitest.
+- Commits use Conventional Commits: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`,
+  `chore:`, `chore(deps):`, `ci:`. Keep commits to the message body; no co-author trailers.
 - Use Windows paths in local tooling. Markdown links use forward slashes.
 
 ## Repository Layout
 
-- Root: Vite configuration and `index.html`.
-- `src/components/`: reusable components.
-- `src/views/`: routed pages.
-- `src/composables/`, `src/router/`, `src/store/`, `src/locales/`, `src/constants/`, and `src/assets/`.
 - Store IDs live in `src/store/types/index.js`.
 - Design tokens live in `src/assets/base.css`.
-- Specs are co-located as `*.spec.js`.
 
 ## Architecture
 
@@ -47,7 +40,7 @@ the stack or build setup.
 - Preserve `localStorage.language || 'en'`; it prevents browser-derived locale breaks.
 - `src/App.vue` renders layout components unless `meta.hideLayout` is set.
 - The loading store replaces `RouterView` while active.
-- Do not add `meta.requiresAuth`; authentication is not implemented.
+- Keep routes public; authentication is not implemented.
 - Theme state applies before mount, including layout-free routes.
 - Analytics remains in `src/main.js`; keep analytics tags out of `index.html`.
 
@@ -61,13 +54,10 @@ the stack or build setup.
 
 ## Coding and Vue
 
-- Vue 3 uses `<script setup>` and Composition API.
 - JavaScript only; no TypeScript toolchain or JSDoc-only typing.
-- Use 2-space indentation and LF line endings.
-- Use `const` unless reassignment is required.
 - Use relative imports; there is no `@/` alias.
-- Follow `eslint.config.js` for formatting and naming.
-- Name reusable components with `defineOptions({ name: '...' })`.
+- Formatting and naming follow `.editorconfig` and `eslint.config.js`.
+- Name new or refactored reusable components with `defineOptions({ name: '...' })`.
 - Use `defineAsyncComponent()` for heavy or below-the-fold children.
 - Keep routes lazy.
 - Repeated values belong in `src/constants/index.js`.
@@ -85,18 +75,20 @@ the stack or build setup.
 ## Design System
 
 - Reuse `--color-canvas`, `--color-ink`, `--color-muted`, `--color-line`, and `--color-brand`.
-- Do not use `--color-accent` for project accents.
+- Build project accents from `--color-brand`; DaisyUI's `accent` variant
+  (`COLOR_VARIANTS.accent` in `src/constants/index.js`) is reserved for buttons.
 - Theme names are exactly `light` and `dark`.
 - Use Tailwind's default sans font.
 - Use `.app-link` for general links and `.active-route` for exact active routes.
 - Prefer `max-w-4xl`, generous whitespace, and thin dividers.
-- Avoid cards, shadows, badges, filled color blocks, and decorative number markers
-  unless an existing component requires them.
+- Reach for cards, shadows, badges, filled color blocks, and decorative number
+  markers only when an existing component requires them.
 - Use BaseFade for page-load transitions and honor `prefers-reduced-motion`.
-- Avoid per-section entrance animations.
+- Keep motion to page load; skip per-section entrance animations.
 
 ## Testing
 
+- Co-locate specs beside their source as `*.spec.js`.
 - Explicitly import `describe`, `test`, and `expect` from Vitest.
 - Mount components with `@vue/test-utils`.
 - Create fresh Pinia and i18n plugins for each test.
@@ -115,21 +107,18 @@ the stack or build setup.
 - Register a lazy route with a unique name in `src/router/index.js`.
 - Set `meta.hideLayout: true` only for layout-free pages.
 - Add matching English and Greek keys.
-- Add a co-located spec for meaningful behavior.
 
 ### Add a Component
 
 - Place it in `src/components/`.
 - Define its name, runtime props, and explicit emits.
 - Reuse design tokens and constants.
-- Add a co-located `*.spec.js`.
 - Localize every user-visible or accessible string.
 
 ### Add a Store
 
 - Register its ID in `src/store/types/index.js`.
 - Implement a setup-style store.
-- Co-locate a spec covering initial state and actions.
 - Use `storeToRefs()` in consuming components.
 
 ## Build and Deployment
@@ -143,12 +132,6 @@ the stack or build setup.
 ## Project Skills
 
 Project skills live in `.agents/skills/` and are the single source of truth.
-Before starting a task, scan their `SKILL.md` files. If a skill matches, read it
-fully and follow its supporting files.
-
-The available project skills are:
-
-- `code-review`
-- `diagnosing-bugs`
-- `frontend-design`
-- `web-design-guidelines`
+Before starting a task, check the skill descriptions in `.agents/skills/*/SKILL.md`.
+When one matches, read that `SKILL.md` in full and follow any supporting files
+it references.

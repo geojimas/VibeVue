@@ -25,7 +25,7 @@ This template is a solid foundation to build Vue 3 apps quickly using Vite. It i
 
 ### Prerequisites
 
-* Node.js & npm
+* Node.js 22+ and npm 9+ (see `engines` in `package.json`)
 
 ### Install dependencies
 
@@ -53,6 +53,9 @@ npm run build
 npm run check
 ```
 
+`npm run check` applies ESLint fixes; `npm run check:ci` runs the same gate
+without rewriting files and is what the pre-commit hook and CI use.
+
 ### Update Packages version
 
 ```bash
@@ -67,21 +70,19 @@ This repo is ready for AI coding harnesses out of the box. Development conventio
 
 * [`AGENTS.md`](./AGENTS.md) - instructions shared by agents and contributors.
 * `CLAUDE.md` - points Claude Code at `AGENTS.md`.
-* `.agents/skills/` - project-local skills (single source of truth, tracked in `skills-lock.json`). OpenCode uses them directly; Claude Code is redirected to them by `.claude/rules/skills.md`, so there is no duplicate copy under `.claude/`.
-
-Preinstalled skills cover code review, bug diagnosis, frontend design, and web interface guidelines.
+* `.agents/skills/` - project-local skills (single source of truth, tracked in `skills-lock.json`). Each skill's description states when to load it; skills live only here.
 
 ---
 
 ## Tech
-![](./public/tech.png)
+![Tech stack and tools overview](./public/tech.png)
 
 ---
 
 ## Performance
-![](./public/diagnose.png)
+![Performance diagnostic overview](./public/diagnose.png)
 
 ---
 
 ## Contributing
-Feel free to open issues or pull requests to improve the template! Run `npm run check` before committing — the Husky pre-commit hook runs the same gate.
+Feel free to open issues or pull requests to improve the template! Run `npm run check:ci` before committing — the Husky pre-commit hook runs the same gate.
