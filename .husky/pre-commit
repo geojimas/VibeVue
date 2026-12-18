@@ -1,7 +1,7 @@
 set -e
 
-echo "Running lint checks..."
+echo "Running lint and tests..."
 
-npm run check
+npm run check:ci
 
 echo "✅ Lint and tests passed. Proceeding with commit."

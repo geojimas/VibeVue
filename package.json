@@ -13,10 +13,12 @@
     "build:prod": "vite build --mode production",
     "preview": "vite preview --host",
     "lint": "eslint . --fix",
+    "lint:check": "eslint . --max-warnings=0",
     "tests": "vitest run",
     "tests:coverage": "vitest run --coverage",
     "tests:clearCache": "vitest run --clearCache",
     "check": "npm run tests:clearCache && npm run lint && npm run tests",
+    "check:ci": "npm run tests:clearCache && npm run lint:check && npm run tests",
     "prepare": "husky"
   },
   "dependencies": {
