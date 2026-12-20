@@ -17,7 +17,7 @@ This template is a solid foundation to build Vue 3 apps quickly using Vite. It i
 * **Bundle Analyzer** for inspecting and optimizing bundle size.
 * **SEO** automatically generating a sitemap.xml, helping search engines crawl site routes efficiently.
 * A restrained, **minimal design system** with shared color tokens, quiet link tones, responsive layout and reduced-motion support.
-* **AI-agent ready**: shared instructions in `AGENTS.md` and preinstalled skills for OpenCode and Claude Code (see [AI Agents](#ai-agents)).
+* **AI-agent ready**: shared instructions in `AGENTS.md` and project skills in `.agents/skills/` (see [AI Agents](#ai-agents)).
 
 ---
 
@@ -68,9 +68,9 @@ npx npm-check-updates --interactive
 
 This repo is ready for AI coding harnesses out of the box. Development conventions and design guidance are documented in [AGENTS.md](./AGENTS.md).
 
-* [`AGENTS.md`](./AGENTS.md) - instructions shared by agents and contributors.
+* [`AGENTS.md`](./AGENTS.md) - instructions shared by agents and contributors, including the request-to-skill map.
 * `CLAUDE.md` - points Claude Code at `AGENTS.md`.
-* `.agents/skills/` - project-local skills (single source of truth, tracked in `skills-lock.json`). Each skill's description states when to load it; skills live only here.
+* `.agents/skills/` - project-local skills (single source of truth, tracked in `skills-lock.json`). OpenCode discovers them natively and auto-invokes from each `description`; the request-to-skill map in `AGENTS.md` routes common requests in any harness. Keep trigger routing in `AGENTS.md`; skill files are upstream-managed.
 
 ---
 
