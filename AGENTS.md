@@ -10,7 +10,7 @@ VibeVue is a Vue 3 + Vite SPA starter. Small, reusable, accessible changes only.
 - No secrets or `.env` values.
 - `dist/`, `dev-dist/`, `coverage/`, `node_modules/` are not source.
 - Report failed verification explicitly.
-- Commits: Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`, `ci:`); no co-author trailers.
+- Commits: Conventional Commits (`type(scope)?: summary`, e.g. `feat:`, `fix:`, `docs:`, `chore(deps):`, `ci:`); no co-author trailers.
 
 ## Commands
 
@@ -84,7 +84,7 @@ VibeVue is a Vue 3 + Vite SPA starter. Small, reusable, accessible changes only.
 
 ## Skills
 
-Project skills live in `.agents/skills/<id>/SKILL.md` and are tracked by `skills-lock.json`; keep repo-specific trigger routing here, not in skill files. Load the matching skill with the `skill` tool — or read its `SKILL.md` directly when the harness does not advertise it — before acting; do not wait for the user to name it.
+Project skills live in `.agents/skills/<id>/SKILL.md` and are tracked by `skills-lock.json`; keep repo-specific trigger routing here, not in skill files. Load the matching skill before acting (use the harness's skill loader, or read its `SKILL.md` directly when the harness does not advertise it); do not wait for the user to name it.
 
 | User asks | Load |
 | --- | --- |
