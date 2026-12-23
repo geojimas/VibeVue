@@ -32,7 +32,6 @@
     "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "baseline-browser-mapping": "^2.11.46",
     "daisyui": "^5.8.3",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.14.0",
