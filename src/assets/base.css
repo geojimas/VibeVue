@@ -2,6 +2,7 @@
 
 @plugin "daisyui" {
   themes: light --default, dark;
+  include: properties, rootcolor, rootscrollgutter, rootscrolllock, scrollbar, svg, button, modal, loading;
 }
 
 @layer base {
