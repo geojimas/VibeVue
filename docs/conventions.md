@@ -36,5 +36,5 @@ Implementation branch reference, pointed to by `AGENTS.md`: read the matching se
 - Vitest runs `vite.config.js` in test mode; build-only plugins skip in tests.
 - Sitemap/canonical/OG URLs stay in sync across `vite.config.js`, `index.html`, `public/llms.txt`.
 - `dependencies` holds runtime-only packages (`vue`, `vue-router`, `pinia`, `vue-i18n`); build/test-only packages (`tailwindcss`, `@tailwindcss/vite`, `daisyui`, Vite and its plugins, Vitest, ESLint, Husky) belong in `devDependencies`. Production builds therefore need devDependencies installed (`npm ci` without `--omit=dev`).
-- The bundle-analyzer serves its report on port 8888 and keeps the `npm run build` process alive after `dist/` is written — stop it before rebuilding, and check `dist/` output rather than treating the hang as a failed build.
+- The bundle-analyzer runs in static mode: each build writes `stats.html` at the project root (gitignored, outside `dist/` so the PWA never precaches it) and then exits.
 - `dist/`, `dev-dist/`, `coverage/`, `node_modules/` are generated output (ESLint ignores + `.gitignore`), never source.

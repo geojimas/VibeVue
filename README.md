@@ -14,7 +14,7 @@ This template is a solid foundation to build Vue 3 apps quickly using Vite. It i
 * **PWA** support with installable app capabilities for a native-like experience.
 * **ESLint** configured for consistent code style and quality.
 * **Husky** with pre-commit hooks for automated code linting and unit testing.
-* **Bundle Analyzer** for inspecting and optimizing bundle size.
+* **Bundle Analyzer** for inspecting and optimizing bundle size (writes `stats.html` on build).
 * **SEO** automatically generating a sitemap.xml, helping search engines crawl site routes efficiently.
 * A restrained, **minimal design system** with shared color tokens, quiet link tones, responsive layout and reduced-motion support.
 * **AI-agent ready**: shared instructions in `AGENTS.md` and project skills in `.agents/skills/` (see [AI Agents](#ai-agents)).

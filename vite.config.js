@@ -25,7 +25,6 @@ export default defineConfig(({ mode }) => {
       vue(),
       ...(shouldSkipBuildPlugins ? [] : [
         tailwindcss(),
-        analyzer(),
         VitePWA({
           registerType: 'autoUpdate',
           mode: 'production',
@@ -59,6 +58,8 @@ export default defineConfig(({ mode }) => {
           },
         }),
         Sitemap({ hostname: 'https://vibe-vue.vercel.app' }),
+        // fileName '../stats' writes the static report outside dist/, so the PWA never precaches it
+        analyzer({ analyzerMode: 'static', openAnalyzer: !process.env.CI, fileName: '../stats' }),
       ]),
     ],
   }
