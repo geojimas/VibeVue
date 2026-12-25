@@ -13,6 +13,7 @@ VibeVue is a Vue 3 + Vite SPA starter. Small, reusable, accessible changes only.
 ## Commands
 
 - Scripts live in `package.json`. Run `npm run check:ci` before finishing shared infra or changed behavior (pre-commit + CI).
+- Native Git pre-commit hook (`.githooks/pre-commit`): if a commit doesn't trigger it, run `npm run prepare`; mechanics in `docs/conventions.md` → Build.
 - npm for deps; update `package-lock.json` with `npm install`.
 - Windows paths locally; forward slashes in Markdown links.
 
@@ -30,7 +31,7 @@ VibeVue is a Vue 3 + Vite SPA starter. Small, reusable, accessible changes only.
 
 ## Branch reference
 
-Read the matching section of `docs/conventions.md` when a task touches: styles/theme/design → Design; components/state/locales → Vue and state / Localization; tests → Testing; build/sitemap/analyzer → Build. Reviewer judgement calls live in `CODING_STANDARDS.md`.
+Read the matching section of `docs/conventions.md` when a task touches: styles/theme/design → Design; components/state/locales → Vue and state / Localization; tests → Testing; build/hooks/install/sitemap/analyzer → Build. Reviewer judgement calls live in `CODING_STANDARDS.md`.
 
 ## Common Tasks
 

@@ -35,6 +35,7 @@ Implementation branch reference, pointed to by `AGENTS.md`: read the matching se
 
 - Vitest runs `vite.config.js` in test mode; build-only plugins skip in tests.
 - Sitemap/canonical/OG URLs stay in sync across `vite.config.js`, `index.html`, `public/llms.txt`.
-- `dependencies` holds runtime-only packages (`vue`, `vue-router`, `pinia`, `vue-i18n`); build/test-only packages (`tailwindcss`, `@tailwindcss/vite`, `daisyui`, Vite and its plugins, Vitest, ESLint, Husky) belong in `devDependencies`. Production builds therefore need devDependencies installed (`npm ci` without `--omit=dev`).
+- `dependencies` holds runtime-only packages (`vue`, `vue-router`, `pinia`, `vue-i18n`); build/test-only packages (`tailwindcss`, `@tailwindcss/vite`, `daisyui`, Vite and its plugins, Vitest, ESLint) belong in `devDependencies`. Production builds therefore need devDependencies installed (`npm ci` without `--omit=dev`).
 - The bundle-analyzer runs in static mode: each build writes `stats.html` at the project root (gitignored, outside `dist/` so the PWA never precaches it) and then exits.
+- Native Git pre-commit hook: tracked `.githooks/pre-commit` runs the full `npm run check:ci` gate (not staged-files only); the `prepare` script (`scripts/prepare.mjs`, fail-safe outside a Git checkout) links it via `git config core.hooksPath .githooks` on install — if a commit doesn't trigger it (e.g. `--ignore-scripts` install), run `npm run prepare` once. The hook file must stay executable (`100755` in the index) and LF line endings (`.gitattributes` pins `.githooks/*` to `eol=lf`) — both are load-bearing on Windows→Linux.
 - `dist/`, `dev-dist/`, `coverage/`, `node_modules/` are generated output (ESLint ignores + `.gitignore`), never source.

@@ -18,4 +18,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Verify native pre-commit hook is linked and executable
+        run: |
+          test "$(git config core.hooksPath)" = ".githooks"
+          test "$(git ls-files -s .githooks/pre-commit | cut -d' ' -f1)" = "100755"
+          sh -n .githooks/pre-commit
       - run: npm run check:ci

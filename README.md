@@ -13,7 +13,7 @@ This template is a solid foundation to build Vue 3 apps quickly using Vite. It i
 * **Vue Router** for SPA routing with dynamic routes and navigation guards.
 * **PWA** support with installable app capabilities for a native-like experience.
 * **ESLint** configured for consistent code style and quality.
-* **Husky** with pre-commit hooks for automated code linting and unit testing.
+* **Native Git pre-commit hooks** (`.githooks/pre-commit`) for automated code linting and unit testing — no hook dependency.
 * **Bundle Analyzer** for inspecting and optimizing bundle size (writes `stats.html` on build).
 * **SEO** automatically generating a sitemap.xml, helping search engines crawl site routes efficiently.
 * A restrained, **minimal design system** with shared color tokens, quiet link tones, responsive layout and reduced-motion support.
@@ -32,6 +32,11 @@ This template is a solid foundation to build Vue 3 apps quickly using Vite. It i
 ```bash
 npm install
 ```
+
+`npm install` also links the tracked pre-commit hook: the `prepare` script
+(`scripts/prepare.mjs`) sets `core.hooksPath` to `.githooks`, so commits run
+`npm run check:ci` via `.githooks/pre-commit` — no hook library to install. If
+you install with `--ignore-scripts`, run `npm run prepare` once to link it.
 
 ### Run development server
 
@@ -54,7 +59,8 @@ npm run check
 ```
 
 `npm run check` applies ESLint fixes; `npm run check:ci` runs the same gate
-without rewriting files and is what the pre-commit hook and CI use.
+without rewriting files and is what the pre-commit hook (`.githooks/pre-commit`)
+and CI use.
 
 ### Update Packages version
 
@@ -85,4 +91,4 @@ This repo is ready for AI coding harnesses out of the box. Development conventio
 ---
 
 ## Contributing
-Feel free to open issues or pull requests to improve the template! Run `npm run check:ci` before committing — the Husky pre-commit hook runs the same gate.
+Feel free to open issues or pull requests to improve the template! Run `npm run check:ci` before committing — the pre-commit hook in `.githooks/` runs the same gate.
